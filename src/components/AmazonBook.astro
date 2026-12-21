@@ -14,7 +14,8 @@ interface Props {
 const { href, title, asin: asinProp, volume, size = 'md', buttonLabel = 'Amazonで見る' } = Astro.props;
 const asin = asinProp ?? extractAsin(href);
 const url = withTag(href);
-const src = asin ? coverUrl(asin) : null;
+// アソシエイト規約に配慮し、商品画像は公式APIが使えるまで表示しない（仮表紙のみ）
+const src = null;
 const label = `${title}${volume ? ` ${volume}巻` : ''}`;
 ---
 
