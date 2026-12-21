@@ -19,5 +19,5 @@ export function withTag(url, tag = ASSOCIATE_TAG) {
 }
 
 export function coverUrl(asin) {
-  return `https://images.amazon.com/images/P/${asin}._SL500_.jpg`;
+  return `https://m.media-amazon.com/images/P/${asin}._SL500_.jpg`;
 }
