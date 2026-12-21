@@ -1,8 +1,7 @@
 // File: astro.config.mjs
 import { defineConfig } from "astro/config";
 
-// ユーザー名とリポジトリ名を自分のものに書き換える
 export default defineConfig({
-  site: "https://HaruharuSugar.github.io",
-  base: "/manga-next"
+  site: "https://manga-next.com",
+  trailingSlash: "always"
 });
