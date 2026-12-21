@@ -1,6 +1,7 @@
 ---
 // File: src/pages/works/[slug].astro
 import Layout from "../../layouts/Layout.astro";
+import ContinueCallout from "../../components/ContinueCallout.astro";
 import { getWorks } from "../../lib/works.js";
 
 export async function getStaticPaths() {
@@ -55,26 +56,9 @@ const jsonLd = [
   <p class="crumb"><a href={`${base}/`}>← 作品一覧に戻る</a></p>
   <h1 class="work-title">{work.title}</h1>
 
-  {work.latests.map((s) => {
-    const vol = volume(s.next);
-    return (
-      <div class="callout">
-        {vol && (
-          <div class="vol" aria-hidden="true">
-            <b>{vol}</b>
-            <small>巻</small>
-          </div>
-        )}
-        <div class="callout-body">
-          <p class="callout-label">{s.season}の続きはここから{s.media ? `(${s.media})` : ""}</p>
-          <p class="callout-main">{s.next}</p>
-          {s.amazon && s.amazon.startsWith("http") && (
-            <a class="buy" href={s.amazon} target="_blank" rel="sponsored noopener">Amazonで続きの巻を見る</a>
-          )}
-        </div>
-      </div>
-    );
-  })}
+  {work.latests.map((s, i) => (
+    <ContinueCallout title={work.title} s={s} index={i} />
+  ))}
 
   <p class="lead">{pageDesc}</p>
 

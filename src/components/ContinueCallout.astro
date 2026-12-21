@@ -1,0 +1,252 @@
+---
+// File: src/components/ContinueCallout.astro
+import { parseNext, seasonLabel } from '../lib/next.js';
+import AmazonBook from './AmazonBook.astro';
+
+interface Season {
+  season: string | number;
+  media: string;
+  anime?: string;
+  next: string;
+  note?: string;
+  amazon?: string;
+  asin?: string;
+}
+
+interface Props {
+  title: string;
+  s: Season;
+  /** 同じページに複数並ぶとき、見出しIDが重ならないようにするための値 */
+  index?: number;
+}
+
+const { title, s, index = 0 } = Astro.props;
+const info = parseNext(s.next);
+const sl = seasonLabel(s.season);
+const headId = `cc-${index}`;
+
+const kicker = {
+  volume: `${sl}の続きはここから`,
+  complete: `${sl}のその後`,
+  original: `${sl}について`,
+  other: `${sl}の続き`,
+}[info.kind];
+
+// 補足の一文（運営方針に合わせて文言を調整してください）
+const helper = {
+  volume: '',
+  complete: 'アニメで原作の結末まで描かれています。',
+  original: 'アニメオリジナルの展開のため、対応する原作の巻はありません。',
+  other: '',
+}[info.kind];
+
+// 表紙は「巻数あり」か、ASINが明示されているときだけ出す
+const showBook = !!s.amazon && (info.kind === 'volume' || !!s.asin);
+---
+
+<section class={`cc cc--${info.kind}`} aria-labelledby={headId}>
+  <header class="cc__head">
+    {sl && <span class="cc__season">{sl}</span>}
+    <span class="cc__media">{s.media}</span>
+    {s.anime && <span class="cc__anime">アニメ：{s.anime}</span>}
+  </header>
+
+  <div class={`cc__body ${showBook ? 'has-book' : ''}`}>
+    <div class="cc__mark" aria-hidden="true">
+      {info.kind === 'volume' && (
+        <span class="cc__vol">
+          <span class="cc__num">{info.volume}</span><span class="cc__unit">巻</span>
+        </span>
+      )}
+      {info.kind === 'complete' && <span class="cc__stamp">完結</span>}
+      {info.kind === 'original' && <span class="cc__stamp cc__stamp--alt">原作<br />なし</span>}
+      {info.kind === 'other' && <span class="cc__unknown">？</span>}
+    </div>
+
+    <div class="cc__text">
+      <p class="cc__kicker" id={headId}>{kicker}</p>
+
+      {info.kind === 'volume' ? (
+        <p class="cc__main">
+          <span class="sr-only">{info.volume}巻 </span>
+          {info.rest || 'の冒頭から'}
+        </p>
+      ) : (
+        <p class="cc__main">{info.raw}</p>
+      )}
+
+      {helper && <p class="cc__helper">{helper}</p>}
+      {s.note && <p class="cc__note"><span aria-hidden="true">※</span>{s.note}</p>}
+    </div>
+
+    {showBook && (
+      <div class="cc__book">
+        <AmazonBook
+          href={s.amazon!}
+          asin={s.asin}
+          title={title}
+          volume={info.kind === 'volume' ? info.volume : undefined}
+          size="sm"
+        />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .cc {
+    --cc-mark-w: 5.75rem;
+    position: relative;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+    /* サイト内で唯一の「ずらし影」＝POPの台紙のような質感 */
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 0 1.25rem 1.25rem;
+    margin: 2.5rem 0 2rem;
+  }
+
+  /* 期・媒体のタブ：上の枠線にかかるように置く */
+  .cc__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    align-items: center;
+    transform: translateY(-50%);
+    margin-bottom: -0.25rem;
+  }
+  .cc__season {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.2rem 0.7rem;
+    letter-spacing: 0.08em;
+  }
+  .cc__media,
+  .cc__anime {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+  }
+
+  .cc__body {
+    display: grid;
+    grid-template-columns: var(--cc-mark-w) 1fr;
+    gap: 0 1.1rem;
+    align-items: center;
+  }
+  .cc__body.has-book {
+    grid-template-columns: var(--cc-mark-w) 1fr 7.5rem;
+  }
+
+  /* ---- 左の目印：どの状態でも同じ幅と高さを取る ---- */
+  .cc__mark {
+    min-height: 5.5rem;
+    display: grid;
+    place-items: center;
+    border-right: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+    padding-right: 1rem;
+  }
+  .cc__vol {
+    display: flex;
+    align-items: baseline;
+    font-family: 'Shippori Mincho B1', serif;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .cc__num {
+    font-size: clamp(2.6rem, 8vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-feature-settings: 'tnum';
+  }
+  .cc__unit {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-left: 0.1em;
+    color: var(--ink);
+  }
+
+  /* 判子風。少しだけ傾けて、手で押した感じを出す */
+  .cc__stamp {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 2.5px solid var(--accent);
+    border-radius: 50%;
+    color: var(--accent);
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    text-align: center;
+    transform: rotate(-8deg);
+    box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 3px var(--accent);
+  }
+  .cc__stamp--alt {
+    font-size: 0.95rem;
+    border-radius: 4px;
+    width: 4rem;
+    height: 4rem;
+  }
+  .cc__unknown {
+    font-family: 'Shippori Mincho B1', serif;
+    font-size: 2.4rem;
+    color: color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+
+  /* ---- テキスト ---- */
+  .cc__kicker {
+    margin: 0 0 0.15rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--ink) 70%, transparent);
+  }
+  .cc__main {
+    margin: 0;
+    font-family: 'Shippori Mincho B1', serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 4vw, 1.6rem);
+    line-height: 1.35;
+  }
+  .cc--volume .cc__main {
+    /* 蛍光ペンで引いたようなマーカー */
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 22%, transparent) 62%);
+    display: inline;
+  }
+  .cc__helper {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+  }
+  .cc__note {
+    margin: 0.6rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px dotted color-mix(in srgb, var(--ink) 30%, transparent);
+    font-size: 0.8rem;
+    color: color-mix(in srgb, var(--ink) 75%, transparent);
+    display: flex;
+    gap: 0.25em;
+  }
+
+  .cc__book {
+    align-self: start;
+    margin-top: 0.25rem;
+  }
+
+  /* ---- 狭い画面：表紙はテキストの下に回り込ませる ---- */
+  @media (max-width: 520px) {
+    .cc { --cc-mark-w: 4.5rem; padding: 0 1rem 1rem; }
+    .cc__body.has-book { grid-template-columns: var(--cc-mark-w) 1fr; }
+    .cc__book {
+      grid-column: 1 / -1;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+    }
+    .cc__stamp { width: 3.8rem; height: 3.8rem; font-size: 1rem; }
+  }
+</style>

@@ -470,3 +470,112 @@ th {
     font-size: 0.9rem;
   }
 }
+
+/* ============ 編集デザイン調整（2026-12-21追記） ============ */
+:root {
+  --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  --rule-strong: color-mix(in srgb, var(--ink) 75%, transparent);
+  --muted: color-mix(in srgb, var(--ink) 68%, transparent);
+  --r-s: 2px;
+  --r-m: 5px;
+  --section-gap: clamp(3rem, 7vw, 4.75rem);
+}
+
+body {
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  font-feature-settings: "palt";
+  letter-spacing: 0.03em;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* カード：影をやめて罫線で区切る */
+.card {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-s);
+  box-shadow: none;
+  transition: border-color 0.15s;
+}
+.card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--rule-strong);
+}
+@media (min-width: 720px) {
+  .grid > .card:first-child {
+    grid-column: span 2;
+    border-top: 3px solid var(--ink);
+  }
+}
+
+/* 作品タイトル：アクセント色の短い太線 */
+.work-title {
+  position: relative;
+  padding-bottom: 0.6rem;
+}
+.work-title::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 2.5rem;
+  height: 4px;
+  background: var(--accent);
+}
+
+/* セクション見出し：通し番号＋二重罫 */
+main { counter-reset: sec; }
+main > h2,
+main > section > h2 {
+  counter-increment: sec;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-strong);
+  box-shadow: 0 3px 0 -2px var(--card), 0 4px 0 -2px var(--rule-strong);
+  margin-top: var(--section-gap);
+}
+main > h2::before,
+main > section > h2::before {
+  content: counter(sec, decimal-leading-zero);
+  font-family: var(--serif);
+  font-size: 0.85em;
+  font-weight: 800;
+  color: var(--accent);
+  font-feature-settings: "tnum";
+}
+
+/* リード文：鉤括弧 */
+.lead {
+  position: relative;
+  padding: 0.4rem 1.6rem;
+  font-size: 1.02rem;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+.lead::before,
+.lead::after {
+  position: absolute;
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.55;
+}
+.lead::before { content: "「"; left: 0; top: -0.2rem; }
+.lead::after { content: "」"; right: 0; bottom: -0.4rem; }
+
+/* ボタン類の角丸も控えめに */
+.buy { border-radius: var(--r-s); }
+#search { border-radius: var(--r-m); }
