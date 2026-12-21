@@ -6,6 +6,12 @@ import { getWorks } from "../lib/works.js";
 const works = await getWorks();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+const POPULAR_SLUGS = [
+  "jujutsu", "shinngeki", "kimetsu", "myheroacademia", "chainsaw", "kusuriya",
+  "frieren", "oshinoko", "tokyorevengers", "bluelock", "haikyu", "kingdom"
+];
+const popularWorks = POPULAR_SLUGS.map((slug) => works.find((w) => w.slug === slug)).filter(Boolean);
+
 // 「8巻 第50話から」から巻数の数字を取り出す(取れなければ null)
 const volume = (text) => {
   const m = (text || "").match(/(\d+)\s*巻/);
@@ -25,6 +31,21 @@ const volume = (text) => {
     </div>
     <p class="count"><span id="count">{works.length}</span> 作品を掲載中</p>
   </section>
+
+  {popularWorks.length > 0 && (
+    <section>
+      <h2>人気作品の続きはこちら</h2>
+      <ul>
+        {popularWorks.map((w) => (
+          <li>
+            <a href={`${base}/works/${w.slug}/`}>
+              {w.title}のアニメの続きは{w.latest.next.replace(/から$/, "")}から
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <div class="grid" id="list">
     {works.map((w, i) => (

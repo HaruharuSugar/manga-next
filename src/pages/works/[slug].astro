@@ -23,8 +23,35 @@ const volume = (text) => {
   const m = (text || "").match(/(\d+)\s*巻/);
   return m ? m[1] : null;
 };
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(base + "/", Astro.site).href;
+const faqItems = work.latests.map((s) => ({
+  q: `${work.title}のアニメ${s.season}の続きは原作の何巻から？`,
+  a: `${work.title}のアニメ${s.season}の続きは、原作${s.media ? `(${s.media})` : ""}の${s.next}です。`
+}));
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a }
+    }))
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "アニメの続きは漫画何巻から？", item: homeUrl },
+      { "@type": "ListItem", position: 2, name: pageTitle, item: pageUrl }
+    ]
+  }
+];
 ---
 <Layout title={pageTitle} description={pageDesc}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
   <p class="crumb"><a href={`${base}/`}>← 作品一覧に戻る</a></p>
   <h1 class="work-title">{work.title}</h1>
 
@@ -82,4 +109,14 @@ const volume = (text) => {
       </tbody>
     </table>
   </div>
+
+  <h2>よくある質問</h2>
+  <dl>
+    {faqItems.map((f) => (
+      <>
+        <dt>{f.q}</dt>
+        <dd>{f.a}</dd>
+      </>
+    ))}
+  </dl>
 </Layout>
