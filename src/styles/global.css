@@ -210,10 +210,6 @@ h2 {
 
 .marker {
   background: none;
-  -webkit-text-emphasis: filled dot var(--shu);
-  text-emphasis: filled dot var(--shu);
-  -webkit-text-emphasis-position: over right;
-  text-emphasis-position: over right;
 }
 
 .hero-lead {
@@ -359,7 +355,7 @@ h2 {
   position: relative;
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 17rem);
+  grid-template-columns: 3rem minmax(0, 1fr);
   column-gap: 20px;
   row-gap: 0;
   align-items: start;
@@ -393,8 +389,9 @@ h2 {
 }
 
 .card > .next-box {
-  grid-column: 3;
-  grid-row: 1 / span 4;
+  grid-column: 2;
+  grid-row: auto;
+  margin: 8px 0 10px;
 }
 
 .card h2 {
@@ -518,8 +515,9 @@ h2 {
 
 /* --- 巻頭（1件目）：全幅・大きく --- */
 .card:nth-child(1 of .card:not([hidden])) {
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 40px;
+  grid-template-columns: minmax(0, 36rem) auto;
+  justify-content: start;
+  column-gap: 32px;
   padding: 28px 0 32px;
   border-bottom: 1px solid var(--ink);
 }

@@ -93,12 +93,26 @@ const volume = (text) => {
     const count = document.getElementById("count");
     const empty = document.getElementById("empty");
 
+    // 表記ゆれを吸収する: 全角→半角・小文字化・ひらがな→カタカナ・空白除去
+    const normalize = (s) =>
+      (s || "")
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60))
+        .replace(/[\s　]+/g, "");
+
+    const normalizedTitles = Array.from(cards, (card) =>
+      normalize(card.getAttribute("data-title") || "")
+    );
+
     search.addEventListener("input", () => {
-      const keyword = search.value.trim();
+      const tokens = search.value
+        .split(/[\s　]+/)
+        .map(normalize)
+        .filter(Boolean);
       let visible = 0;
-      cards.forEach((card) => {
-        const title = card.getAttribute("data-title") || "";
-        const show = title.includes(keyword);
+      cards.forEach((card, i) => {
+        const show = tokens.every((t) => normalizedTitles[i].includes(t));
         card.hidden = !show;
         if (show) visible++;
       });
