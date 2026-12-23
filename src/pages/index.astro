@@ -49,7 +49,10 @@ const volume = (text) => {
 
   <div class="grid" id="list">
     {works.map((w, i) => (
-      <article class="card" data-title={w.title} style={`animation-delay: ${Math.min(i, 12) * 40}ms`}>
+      <article
+        class:list={["card", i === 0 && "card--lead", (i === 1 || i === 2) && "card--sub", i === 2 && "card--sub-last", i === 3 && "card--row-first"]}
+        data-title={w.title}
+      >
         <h2><a href={`${base}/works/${w.slug}/`}>{w.title}</a></h2>
         <p class="season">{[w.latest.season, w.latest.anime].filter(Boolean).join(" ")}</p>
         {w.latests.map((s) => {
@@ -105,19 +108,23 @@ const volume = (text) => {
       normalize(card.getAttribute("data-title") || "")
     );
 
+    let rafId = 0;
     search.addEventListener("input", () => {
-      const tokens = search.value
-        .split(/[\s　]+/)
-        .map(normalize)
-        .filter(Boolean);
-      let visible = 0;
-      cards.forEach((card, i) => {
-        const show = tokens.every((t) => normalizedTitles[i].includes(t));
-        card.hidden = !show;
-        if (show) visible++;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const tokens = search.value
+          .split(/[\s　]+/)
+          .map(normalize)
+          .filter(Boolean);
+        let visible = 0;
+        cards.forEach((card, i) => {
+          const show = tokens.every((t) => normalizedTitles[i].includes(t));
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        count.textContent = visible;
+        empty.hidden = visible !== 0;
       });
-      count.textContent = visible;
-      empty.hidden = visible !== 0;
     });
   </script>
 </Layout>
