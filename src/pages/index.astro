@@ -33,7 +33,7 @@ const volume = (text) => {
   </section>
 
   {popularWorks.length > 0 && (
-    <section>
+    <section class="picks">
       <h2>人気作品の続きはこちら</h2>
       <ul>
         {popularWorks.map((w) => (
@@ -99,7 +99,7 @@ const volume = (text) => {
       cards.forEach((card) => {
         const title = card.getAttribute("data-title") || "";
         const show = title.includes(keyword);
-        card.style.display = show ? "" : "none";
+        card.hidden = !show;
         if (show) visible++;
       });
       count.textContent = visible;
