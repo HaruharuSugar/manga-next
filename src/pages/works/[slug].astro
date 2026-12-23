@@ -2,7 +2,7 @@
 // File: src/pages/works/[slug].astro
 import Layout from "../../layouts/Layout.astro";
 import ContinueCallout from "../../components/ContinueCallout.astro";
-import { getWorks } from "../../lib/works.js";
+import { getWorks, isMainSeason } from "../../lib/works.js";
 
 export async function getStaticPaths() {
   const works = await getWorks();
@@ -56,6 +56,28 @@ const jsonLd = [
   <p class="crumb"><a href={`${base}/`}>← 作品一覧に戻る</a></p>
   <h1 class="work-title">{work.title}</h1>
 
+  {work.completion === "all" && (
+    <p class="complete-band" role="status">
+      <span class="complete-band__stamp" aria-hidden="true">完結</span>
+      <span>
+        <strong>原作の最後までアニメ化済み</strong>
+        <br />
+        続きの原作はありません。
+      </span>
+    </p>
+  )}
+
+  {work.completion === "partial" && (
+    <p class="complete-band complete-band--partial" role="status">
+      <strong>一部完結</strong>
+      一部の媒体では原作の最後までアニメ化済みです。各媒体の続きは下の見出しと対応表をご覧ください。
+    </p>
+  )}
+
+  {work.headlineSource === "nonMainOnly" && (
+    <p class="headline-note">本編のシーズン情報がなく、劇場版・番外の情報を表示しています。</p>
+  )}
+
   {work.latests.map((s, i) => (
     <ContinueCallout title={work.title} s={s} index={i} />
   ))}
@@ -78,7 +100,7 @@ const jsonLd = [
       <tbody>
         {work.seasons.map((s) => (
           <tr>
-            <td>{s.season}</td>
+            <td>{s.season}{!isMainSeason(s) && <span class="tag-extra">番外</span>}</td>
             <td>{s.media}</td>
             <td>{s.anime}</td>
             <td>{s.next}</td>
@@ -104,3 +126,52 @@ const jsonLd = [
     ))}
   </dl>
 </Layout>
+
+<style>
+  .complete-band {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .complete-band__stamp {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2.5px solid var(--stamp);
+    border-radius: 50%;
+    color: var(--stamp);
+    font-size: 0.95rem;
+    font-weight: 800;
+    transform: rotate(-8deg);
+    background: var(--card);
+  }
+  .headline-note {
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+    color: var(--soft);
+  }
+  .tag-extra {
+    display: inline-block;
+    margin-left: 0.4em;
+    padding: 0.1em 0.45em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+</style>
