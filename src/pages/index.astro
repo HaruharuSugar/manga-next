@@ -12,6 +12,19 @@ const POPULAR_SLUGS = [
 ];
 const popularWorks = POPULAR_SLUGS.map((slug) => works.find((w) => w.slug === slug)).filter(Boolean);
 
+const itemListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "アニメの続きは漫画何巻から？作品一覧",
+  numberOfItems: works.length,
+  itemListElement: works.slice(0, 100).map((w, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: `${w.title}のアニメの続きは${w.latest.next}`,
+    url: new URL(`${base}/works/${w.slug}/`, Astro.site).href
+  }))
+};
+
 // 「8巻 第50話から」から巻数の数字を取り出す(取れなければ null)
 const volume = (text) => {
   const m = (text || "").match(/(\d+)\s*巻/);
@@ -19,6 +32,7 @@ const volume = (text) => {
 };
 ---
 <Layout title="アニメの続きは漫画何巻から？｜原作の続き早見表">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemListLd).replace(/</g, "\\u003c")} />
   <section class="hero">
     <h1>アニメの<span class="marker">続き</span>は、<br />漫画の何巻から？</h1>
     <p class="hero-lead">アニメを見終わったあと、原作のどこから読めばいいかを作品ごとにまとめています。</p>

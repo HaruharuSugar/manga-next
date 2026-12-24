@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Layout title="ページが見つかりません｜アニメの続きは漫画何巻から？">
+  <h1 class="work-title">ページが見つかりません</h1>
+  <p class="lead">お探しの作品ページは移動したか、まだ掲載されていない可能性があります。</p>
+  <p><a href={`${base}/`}>← 作品一覧から探す</a></p>
+</Layout>
