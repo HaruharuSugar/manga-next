@@ -2,7 +2,7 @@
 // File: src/pages/works/[slug].astro
 import Layout from "../../layouts/Layout.astro";
 import ContinueCallout from "../../components/ContinueCallout.astro";
-import { getWorks, isMainSeason } from "../../lib/works.js";
+import { getWorks, isMainSeason, continueLabel } from "../../lib/works.js";
 
 export async function getStaticPaths() {
   const POPULAR_SLUGS = [
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
   const works = await getWorks();
   const popular = POPULAR_SLUGS.map((slug) => works.find((w) => w.slug === slug))
     .filter(Boolean)
-    .map((w) => ({ slug: w.slug, title: w.title, next: w.latest.next }));
+    .map((w) => ({ slug: w.slug, title: w.title, label: continueLabel(w) }));
   return works.map((w) => ({
     params: { slug: w.slug },
     props: { work: w, popular }
@@ -141,9 +141,7 @@ const jsonLd = [
           .filter((p) => p.slug !== work.slug)
           .map((p) => (
             <li>
-              <a href={`${base}/works/${p.slug}/`}>
-                {p.title}のアニメの続きは{p.next.replace(/から$/, "")}から
-              </a>
+              <a href={`${base}/works/${p.slug}/`}>{p.label}</a>
             </li>
           ))}
       </ul>

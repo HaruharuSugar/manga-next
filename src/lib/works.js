@@ -128,6 +128,19 @@ export async function getWorks() {
 
     const extras = seasons.filter((s) => !isMainSeason(s));
     const latest = latests[latests.length - 1] ?? seasons[seasons.length - 1];
-    return { ...w, latest, latests, completion, headlineSource, extras };
+    // リンク文言用: 見出しグループの末尾から最初に見つかる空でない next（最終行が未到達で空の場合の保険）
+    const displayNext =
+      [...latests].reverse().find((s) => (s.next || "").trim() !== "")?.next ??
+      [...seasons].reverse().find((s) => (s.next || "").trim() !== "")?.next ??
+      "";
+    return { ...w, latest, latests, completion, headlineSource, extras, displayNext };
   });
+}
+
+// 人気作品リンク等のアンカーテキスト（空欄・完結でも文が崩れない形にする）
+export function continueLabel(w) {
+  const dn = (w.displayNext || "").trim();
+  if (!dn) return `${w.title}の続き情報`;
+  if (/^完結/.test(dn)) return `${w.title}のアニメは原作の最後まで映像化済み`;
+  return `${w.title}のアニメの続きは${dn.replace(/から$/, "")}から`;
 }
