@@ -23,9 +23,12 @@ const { work, popular } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const latest = work.latest;
 const pageTitle = `${work.title}のアニメの続きは漫画何巻から？`;
+const nextList = work.latests.map((s) => (s.next || "").trim()).filter(Boolean);
 const pageDesc =
   work.description ||
-  `${work.title}のアニメ${latest.season}の続きは、原作の${work.latests.map((s) => s.next).join("、")}です。`;
+  (nextList.length > 0
+    ? `${work.title}のアニメ${latest.season}の続きは、原作の${nextList.join("、")}です。`
+    : `${work.title}のアニメの続きは下の対応表をご覧ください。`);
 
 const volume = (text) => {
   const m = (text || "").match(/(\d+)\s*巻/);
@@ -34,20 +37,26 @@ const volume = (text) => {
 
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const homeUrl = new URL(base + "/", Astro.site).href;
-const faqItems = work.latests.map((s) => ({
-  q: `${work.title}のアニメ${s.season}の続きは原作の何巻から？`,
-  a: `${work.title}のアニメ${s.season}の続きは、原作${s.media ? `(${s.media})` : ""}の${s.next}です。`
-}));
+const faqItems = work.latests
+  .filter((s) => (s.next || "").trim() !== "")
+  .map((s) => ({
+    q: `${work.title}のアニメ${s.season}の続きは原作の何巻から？`,
+    a: `${work.title}のアニメ${s.season}の続きは、原作${s.media ? `(${s.media})` : ""}の${s.next}です。`
+  }));
 const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a }
-    }))
-  },
+  ...(faqItems.length > 0
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqItems.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a }
+          }))
+        }
+      ]
+    : []),
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -123,15 +132,19 @@ const jsonLd = [
     </table>
   </div>
 
-  <h2>よくある質問</h2>
-  <dl>
-    {faqItems.map((f) => (
-      <>
-        <dt>{f.q}</dt>
-        <dd>{f.a}</dd>
-      </>
-    ))}
-  </dl>
+  {faqItems.length > 0 && (
+    <>
+      <h2>よくある質問</h2>
+      <dl>
+        {faqItems.map((f) => (
+          <>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </>
+        ))}
+      </dl>
+    </>
+  )}
 
   {popular.filter((p) => p.slug !== work.slug).length > 0 && (
     <section class="picks">
