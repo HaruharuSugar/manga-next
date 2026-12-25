@@ -131,8 +131,9 @@ summary:focus-visible,
   place-items: center;
   width: 30px;
   height: 30px;
-  background: var(--shu);
-  color: var(--paper);
+  background: transparent;
+  color: var(--shu);
+  border: 2px solid var(--shu);
   border-radius: 1px;
   font-family: var(--serif);
   font-weight: 800;
