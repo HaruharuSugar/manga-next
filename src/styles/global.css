@@ -1,99 +1,40 @@
-/* File: global.css */
+/* File: src/styles/global.css */
 
-/* ==========================================================================
-   manga-next / global.css
-   方針: 答え（○巻 第○話から）を最短で読ませる。装飾は持たない。
-   参考: デジタル庁デザインシステム（DADS）
-
-   1. トークン      2. リセット・基本要素    3. リンク・フォーカス
-   4. ヘッダー      5. トップ（検索）        6. 人気作品
-   7. 一覧          8. 作品ページ            9. フッター
-   10. 860px以下    11. 600px以下            12. 環境別対応・印刷
-   ========================================================================== */
-
-
-/* 1. トークン
-   ========================================================================== */
+/* =========================================================
+   manga-next — 書誌目録版 global.css
+   紙の早見表・目次の体裁で組む。罫と点線リーダー、影なし・角丸なし。
+   ========================================================= */
 
 :root {
-  color-scheme: light;
+  /* 紙・墨（モノクロ） */
+  --paper: #f7f4ec;
+  --paper-deep: #efe9dc;
+  --ink: #1f1c18;
+  --soft: #5a544b;
+  --faint: #8a8377;
+  --line: #d6cfbf;
+  --line-strong: #9e9585;
+  --shu: var(--ink);
 
-  /* 無彩色 */
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-gray-50: #f2f2f2;
-  --color-gray-200: #cccccc;
-  --color-gray-420: #949494;
-  --color-gray-600: #666666;
-  --color-gray-700: #4d4d4d;
-  --color-gray-800: #333333;
-  --color-gray-900: #1a1a1a;
+  /* 旧変数は互換のため再定義（コンポーネント側CSSが参照している可能性あり） */
+  --card: var(--paper);
+  --accent: var(--shu);
+  --accent-soft: var(--paper-deep);
+  --stamp: var(--shu);
+  --link-muted: var(--soft);
+  --shadow: none;
+  --shadow-hover: none;
 
-  /* 操作要素 */
-  --color-blue-50: #e8f1fe;
-  --color-blue-900: #0017c1;
-  --color-blue-1000: #00118f;
-  --color-blue-1200: #000060;
-  --color-visited: #8b008b;
-  --color-focus: #ffd43d;
+  --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", system-ui, "Hiragino Sans", "Yu Gothic", sans-serif;
 
-  /* 役割 */
-  --text: var(--color-gray-900);
-  --text-sub: var(--color-gray-700);
-  --surface: var(--color-white);
-  --surface-sub: var(--color-gray-50);
-  --border: var(--color-gray-200);
-  --border-strong: var(--color-gray-420);
-  --border-field: var(--color-gray-600);
-  --link: var(--color-blue-1000);
-  --link-hover: var(--color-blue-900);
-  --link-active: var(--color-blue-1200);
-
-  /* 書体 */
-  --font-sans: "Noto Sans JP", "Zen Kaku Gothic New", "Hiragino Sans",
-    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
-
-  /* 文字サイズ */
-  --fs-14: 0.875rem;
-  --fs-16: 1rem;
-  --fs-17: 1.0625rem;
-  --fs-18: 1.125rem;
-  --fs-20: 1.25rem;
-  --fs-24: 1.5rem;
-  --fs-28: 1.75rem;
-  --fs-32: 2rem;
-
-  /* 行間 */
-  --lh-heading: 1.5;
-  --lh-dense: 1.5;
-  --lh-body: 1.7;
-
-  /* 余白（8px基準、細部のみ4px） */
-  --sp-4: 0.25rem;
-  --sp-8: 0.5rem;
-  --sp-12: 0.75rem;
-  --sp-16: 1rem;
-  --sp-24: 1.5rem;
-  --sp-32: 2rem;
-  --sp-40: 2.5rem;
-  --sp-48: 3rem;
-  --sp-64: 4rem;
-
-  /* 角丸 */
-  --radius-4: 0.25rem;
-  --radius-8: 0.5rem;
-
-  /* レイアウト */
-  --container: 64rem;
-  --measure: 44rem;
-  --gutter: var(--sp-32);
-  --answer-col: 25rem;
-  --media-col: 5rem;
+  --measure: 1040px;
+  --gutter: 20px;
+  --col-gap: 32px;
+  --header-h: 52px;
 }
 
-
-/* 2. リセット・基本要素
-   ========================================================================== */
+/* ---------- Base ---------- */
 
 *,
 *::before,
@@ -101,1016 +42,721 @@
   box-sizing: border-box;
 }
 
-html {
-  font-size: 100%;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  margin: 0;
-  background: var(--surface);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: var(--fs-16);
-  font-weight: 400;
-  line-height: var(--lh-body);
-  letter-spacing: 0.02em;
-  line-break: strict;
-  overflow-wrap: anywhere;
-}
-
-main {
-  flex: 1 0 auto;
-  width: 100%;
-  max-width: calc(var(--container) + var(--gutter) * 2);
-  margin-inline: auto;
-  padding: var(--sp-40) var(--gutter) var(--sp-64);
-}
-
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-dl,
-dd,
-figure {
-  margin: 0;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-weight: 700;
-  line-height: var(--lh-heading);
-}
-
-h1 {
-  font-size: var(--fs-32);
-}
-
-h2 {
-  font-size: var(--fs-24);
-}
-
-h3 {
-  font-size: var(--fs-20);
-}
-
-h4 {
-  font-size: var(--fs-18);
-}
-
-strong,
-b {
-  font-weight: 700;
-}
-
-small {
-  font-size: var(--fs-14);
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-img {
-  height: auto;
-}
-
-hr {
-  height: 0;
-  margin: var(--sp-32) 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-}
-
-button,
-input,
-select,
-textarea {
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-}
-
-/* 検索JSが hidden 属性で切り替える場合に、display 指定より優先させる */
 [hidden] {
   display: none !important;
 }
 
-.sr-only,
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  border: 0;
-  white-space: nowrap;
+html {
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
 }
 
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt" 0;
+}
 
-/* 3. リンク・フォーカス
-   ========================================================================== */
+::selection {
+  background: var(--shu);
+  color: var(--paper);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 a {
-  color: var(--link);
-  text-decoration-line: underline;
+  color: var(--ink);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.1875rem;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line-strong);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-main a:visited {
-  color: var(--color-visited);
-}
-
-a:hover,
-main a:hover {
-  color: var(--link-hover);
-  text-decoration-thickness: 0.1875rem;
-}
-
-a:active,
-main a:active {
-  color: var(--link-active);
-  text-decoration-thickness: 1px;
-}
-
-/* 黒の外枠と黄の内枠で、背景色を問わず現在位置を示す */
-:focus-visible {
-  outline: 0.25rem solid var(--color-black);
-  outline-offset: 0.125rem;
-  box-shadow: 0 0 0 0.125rem var(--color-focus);
+a:hover {
+  color: var(--shu);
+  text-decoration-color: var(--shu);
 }
 
 a:focus-visible,
-main a:focus-visible {
-  border-radius: var(--radius-4);
-  background-color: var(--color-focus);
-  color: var(--link);
+input:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--shu);
+  outline-offset: 3px;
+  border-radius: 0;
 }
 
-
-/* 4. ヘッダー
-   ========================================================================== */
+/* ---------- Header ---------- */
 
 .site-header {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 3px double var(--ink);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
-  width: 100%;
-  max-width: calc(var(--container) + var(--gutter) * 2);
-  min-height: 4rem;
-  margin-inline: auto;
-  padding: var(--sp-8) var(--gutter);
+  justify-content: space-between;
+  max-width: var(--measure);
+  min-height: var(--header-h);
+  margin: 0 auto;
+  padding: 8px var(--gutter);
 }
 
 .site-title {
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-8);
-  min-height: 2.75rem;
-  color: var(--text);
-  font-size: var(--fs-18);
-  font-weight: 700;
-  line-height: var(--lh-dense);
-  text-decoration-line: none;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .site-title:hover {
-  color: var(--text);
-  text-decoration-line: underline;
-}
-
-.site-title:focus-visible {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .logo-mark {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--radius-4);
-  background: var(--color-blue-900);
-  color: var(--color-white);
-  font-size: var(--fs-18);
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: transparent;
+  color: var(--shu);
+  border: 1.5px solid var(--shu);
+  border-radius: 0;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 0.98rem;
   line-height: 1;
-  letter-spacing: 0;
 }
 
 .logo-text {
-  min-width: 0;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
 }
 
+/* ---------- Layout ---------- */
 
-/* 5. トップ（見出し・検索）
-   ========================================================================== */
+main {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 28px var(--gutter) 72px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+/* ---------- 題字（マストヘッド） ---------- */
 
 .masthead {
-  margin-bottom: var(--sp-32);
+  margin: 0 0 4px;
+  padding: 26px 0 20px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  text-align: left;
 }
 
 .masthead h1 {
-  font-size: var(--fs-28);
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
 }
 
 .hero-lead {
-  max-width: var(--measure);
-  margin-top: var(--sp-8);
-  color: var(--text-sub);
+  margin: 0 0 18px;
+  color: var(--soft);
+  font-size: 0.92rem;
+  line-height: 1.85;
 }
+
+/* ---------- Search ---------- */
 
 .search-wrap {
   position: relative;
-  max-width: var(--measure);
-  margin-top: var(--sp-24);
+  max-width: 34rem;
+  margin: 0;
 }
 
 .search-wrap svg {
   position: absolute;
   top: 50%;
-  left: var(--sp-16);
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--text-sub);
+  left: 12px;
+  width: 17px;
+  height: 17px;
   transform: translateY(-50%);
+  color: var(--ink);
   pointer-events: none;
 }
 
 #search {
-  display: block;
   width: 100%;
-  height: 3.5rem;
-  margin: 0;
-  padding: 0 var(--sp-16) 0 3.25rem;
-  border: 1px solid var(--border-field);
-  border-radius: var(--radius-8);
-  background: var(--surface);
-  color: var(--text);
-  font-size: var(--fs-16);
-  line-height: var(--lh-dense);
+  padding: 11px 14px 11px 40px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--ink);
+  background: #fbf9f4;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-appearance: none;
   appearance: none;
 }
 
 #search::placeholder {
-  color: var(--color-gray-600);
-  opacity: 1;
+  color: var(--faint);
 }
 
-#search:hover {
-  border-color: var(--color-black);
+#search:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--shu);
 }
 
 .count {
-  margin-top: var(--sp-12);
-  font-size: var(--fs-16);
-  font-variant-numeric: tabular-nums;
-  line-height: var(--lh-dense);
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--soft);
+  letter-spacing: 0.04em;
+}
+
+.count span {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .legend {
-  max-width: var(--measure);
-  margin-top: var(--sp-4);
-  color: var(--text-sub);
-  font-size: var(--fs-14);
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.76rem;
+  line-height: 1.8;
+  color: var(--soft);
 }
 
-
-/* 6. 人気作品
-   ========================================================================== */
+/* ---------- 人気作品 ---------- */
 
 .picks {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: var(--sp-24);
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 24px;
   align-items: baseline;
-  margin-bottom: var(--sp-32);
-  padding: var(--sp-12) var(--sp-16);
-  border-radius: var(--radius-8);
-  background: var(--surface-sub);
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.picks h2 {
-  font-size: var(--fs-16);
+.picks > h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.picks ul {
+.picks > ul {
   display: flex;
   flex-wrap: wrap;
+  gap: 2px 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.picks > ul > li + li::before {
+  content: "／";
+  margin: 0 0.5em;
+  color: var(--line-strong);
+}
+
+.picks > ul a {
+  text-decoration: none;
+}
+
+.picks > ul a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   作品一覧（目次形式：題名 …点線リーダー… 続き）
+   ========================================================= */
+
+.grid {
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.picks li {
-  display: inline-flex;
-  align-items: baseline;
-}
-
-.picks li:not(:last-child)::after {
-  margin-inline: var(--sp-4);
-  color: var(--text-sub);
-  content: "／";
-  content: "／" / "";
-}
-
-.picks a {
-  display: inline-block;
-  padding-block: var(--sp-4);
-}
-
-
-/* 7. 一覧
-   左に作品名、右に答え。答えの開始位置を全行でそろえ、縦に走査できるようにする。
-   ========================================================================== */
-
-.grid {
-  display: block;
-  border-top: 1px solid var(--border-strong);
-}
-
 .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, var(--answer-col));
-  column-gap: var(--sp-32);
-  align-items: start;
-  padding: var(--sp-16);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-
-  /* 画面外の行の描画を省略する。auto により描画後は実寸が記憶される */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 5.5rem;
-}
-
-.card:hover {
-  background: var(--surface-sub);
-}
-
-/* 作品名の下に、期・注記・購入リンクを1行で並べる */
-.card-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--sp-16);
-  row-gap: var(--sp-4);
+  gap: 14px;
+  padding: 13px 0 12px;
+  border-bottom: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+.card-head {
   min-width: 0;
 }
 
 .card h2 {
-  flex: 0 0 100%;
-  min-width: 0;
-  font-size: var(--fs-18);
-  line-height: var(--lh-dense);
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.45;
 }
 
-.season,
+.card h2 a {
+  text-decoration: none;
+}
+
+.card h2 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--shu);
+}
+
+.season {
+  margin: 1px 0 0;
+  font-size: 0.76rem;
+  color: var(--soft);
+  letter-spacing: 0.02em;
+}
+
 .note {
-  min-width: 0;
-  color: var(--text-sub);
-  font-size: var(--fs-14);
-  line-height: var(--lh-dense);
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--soft);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-8) var(--sp-16);
+  gap: 2px 16px;
+  margin-top: 2px;
 }
 
-.card .actions {
-  font-size: var(--fs-14);
-  line-height: var(--lh-dense);
-}
-
-/* 一覧では答えを優先し、購入導線は通常のテキストリンクにとどめる */
-.card .buy {
-  display: inline-block;
-  padding-block: var(--sp-4);
-}
-
-.card .buy:visited:not(:hover, :active) {
-  color: var(--link);
-}
-
-/* 点線リーダーは使わない。列の整列で対応関係を示す */
+/* 点線リーダー（目次のページ番号へ続く点線） */
 .leader {
-  display: none;
+  flex: 1 1 2rem;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--line-strong);
+  transform: translateY(-0.28em);
 }
 
 .card-nexts {
-  display: grid;
-  row-gap: var(--sp-4);
-  min-width: 0;
+  flex-shrink: 0;
+  text-align: right;
 }
 
 .next-line {
-  display: grid;
-  grid-template-columns: var(--media-col) minmax(0, 1fr);
-  column-gap: var(--sp-12);
-  align-items: baseline;
-  line-height: var(--lh-dense);
-}
-
-.next-media {
-  color: var(--text-sub);
-  font-size: var(--fs-14);
-}
-
-.next-line strong {
-  grid-column: 2;
-  color: var(--text);
-  font-size: var(--fs-20);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
-}
-
-/* 表示の切り替えは検索JSに任せるため、display は指定しない */
-#empty {
-  padding: var(--sp-32) var(--sp-16);
-  border-bottom: 1px solid var(--border);
-  color: var(--text);
-}
-
-
-/* 8. 作品ページ
-   ========================================================================== */
-
-/* パンくず */
-.crumb {
-  margin-bottom: var(--sp-24);
-  color: var(--text-sub);
-  font-size: var(--fs-14);
-  line-height: var(--lh-dense);
-}
-
-.crumb ol,
-.crumb ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-4) var(--sp-8);
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.crumb a {
-  display: inline-block;
-  padding-block: var(--sp-4);
-}
-
-.crumb a:visited:not(:hover, :active) {
-  color: var(--link);
-}
-
-/* 作品名 */
-.work-title {
-  font-size: var(--fs-32);
-  line-height: var(--lh-heading);
-}
-
-/* 結論文 */
-.lead {
-  max-width: var(--measure);
-  margin-top: var(--sp-16);
-  font-size: var(--fs-18);
-  line-height: var(--lh-body);
-}
-
-.lead strong {
-  font-size: var(--fs-24);
-  font-variant-numeric: tabular-nums;
-  line-height: var(--lh-dense);
-}
-
-/* 完結表示: 状態を示すラベル */
-.stamp {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.75rem;
-  padding: 0 var(--sp-8);
-  border: 1px solid var(--border-field);
-  border-radius: var(--radius-4);
-  background: var(--surface);
-  color: var(--color-gray-800);
-  font-size: var(--fs-14);
-  font-weight: 700;
-  line-height: var(--lh-dense);
-  vertical-align: middle;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
-.work-title .stamp {
-  margin-left: var(--sp-8);
+.next-line + .next-line {
+  margin-top: 2px;
 }
 
-/* 作品ページ内の見出し */
-.table-wrap + h2,
-.detail + h2,
-.lead + h2,
-main > h2,
-main > article:not(.card) > h2 {
-  margin-top: var(--sp-48);
-  margin-bottom: var(--sp-16);
+.next-media {
+  margin-right: 0.6em;
+  font-size: 0.74rem;
+  color: var(--soft);
 }
 
-/* 対応表 */
+.next-line strong {
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.empty {
+  margin: 32px 0 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  text-align: left;
+  color: var(--soft);
+}
+
+/* ---------- Amazon テキストリンク（控えめ） ---------- */
+
+.buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  padding: 0.2em 0;
+  color: var(--link-muted);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+  white-space: nowrap;
+}
+
+.buy:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* ---------- 完結スタンプ（ページ内CSSが無い箇所用の共通定義） ---------- */
+
+.stamp {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid var(--shu);
+  border-radius: 2px;
+  color: var(--shu);
+  font-family: var(--serif);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  transform: rotate(-4deg);
+}
+
+/* =========================================================
+   作品ページ
+   ========================================================= */
+
+.crumb {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.crumb a {
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  color: var(--shu);
+  text-decoration: underline;
+}
+
+.work-title {
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 3px double var(--ink);
+  font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+/* 続きの結論（本ページの主役） */
+.callout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  margin: 20px 0 28px;
+  padding: 28px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.callout .vol {
+  min-width: 6em;
+  padding: 10px 18px 12px;
+  border-top: 6px solid var(--shu);
+}
+
+.callout .vol b {
+  font-size: clamp(3.6rem, 9vw, 5.4rem);
+  color: var(--shu);
+}
+
+.callout .vol small {
+  font-size: 0.74rem;
+  margin-top: 6px;
+}
+
+.callout-body {
+  flex: 1;
+  min-width: 220px;
+}
+
+.callout-label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--shu);
+}
+
+.callout-main {
+  margin: 4px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.38;
+}
+
+.lead {
+  max-width: 40em;
+  margin: 0 0 24px;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- 対応表 ---------- */
+
 .table-wrap {
-  max-width: 100%;
-  margin-top: var(--sp-24);
   overflow-x: auto;
+  margin: 8px 0 32px;
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
   -webkit-overflow-scrolling: touch;
 }
 
-h2 + .table-wrap,
-h3 + .table-wrap {
-  margin-top: var(--sp-16);
-}
-
-.table-wrap table {
+table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
-  border-spacing: 0;
-  font-size: var(--fs-16);
-  font-variant-numeric: tabular-nums;
-  line-height: var(--lh-dense);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
-.table-wrap caption {
-  padding-bottom: var(--sp-8);
-  color: var(--text-sub);
-  font-size: var(--fs-14);
-  text-align: left;
-}
-
-.table-wrap th,
-.table-wrap td {
-  min-width: 6rem;
-  padding: var(--sp-12) var(--sp-16);
-  border-bottom: 1px solid var(--border);
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
-.table-wrap th {
+th {
+  background: transparent;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.76rem;
   font-weight: 700;
-}
-
-.table-wrap thead th {
-  border-top: 1px solid var(--border-strong);
-  border-bottom-color: var(--border-strong);
-  background: var(--surface-sub);
-  vertical-align: bottom;
+  letter-spacing: 0.12em;
+  color: var(--soft);
   white-space: nowrap;
 }
 
-.table-wrap tbody tr:hover {
-  background: var(--color-blue-50);
+tbody tr:last-child th,
+tbody tr:last-child td {
+  border-bottom: 0;
 }
 
-.table-wrap td strong {
-  font-size: var(--fs-18);
+th:first-child,
+td:first-child {
+  padding-left: 0;
 }
 
-/* 出典など。dl 自体が .detail の場合と、内側に dl がある場合の両方に対応 */
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+
+/* ---------- 出典など ---------- */
+
 .detail {
-  margin-top: var(--sp-40);
-  font-size: var(--fs-16);
-}
-
-dl.detail,
-.detail dl {
   display: grid;
-  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
-  border-bottom: 1px solid var(--border);
-}
-
-.detail dl > div,
-dl.detail > div {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 10em) minmax(0, 1fr);
+  margin: 24px 0 0;
+  border-top: 1px solid var(--ink);
 }
 
 .detail dt,
 .detail dd {
-  padding-block: var(--sp-12);
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .detail dt {
-  grid-column: 1;
-  padding-right: var(--sp-16);
-  border-top: 1px solid var(--border);
+  padding-right: 16px;
+  font-size: 0.8rem;
   font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--soft);
 }
 
 .detail dd {
-  grid-column: 2;
-  min-width: 0;
+  font-size: 0.92rem;
 }
 
-.detail dt + dd {
-  border-top: 1px solid var(--border);
-}
-
-.detail dd + dd {
-  padding-top: 0;
-}
-
-.detail p + p {
-  margin-top: var(--sp-16);
-}
-
-/* 購入ボタン（一覧の外で使う場合） */
-main .buy:not(.card .buy) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3rem;
-  padding: var(--sp-8) var(--sp-16);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-8);
-  background: var(--surface);
-  color: var(--color-blue-900);
-  font-weight: 700;
-  line-height: var(--lh-dense);
-  text-decoration-line: none;
-}
-
-main .buy:not(.card .buy):hover {
-  background: var(--color-blue-50);
-  color: var(--color-blue-1000);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-}
-
-main .buy:not(.card .buy):active {
-  background: var(--color-blue-50);
-  color: var(--color-blue-1200);
-}
-
-main .buy:not(.card .buy):focus-visible {
-  border-radius: var(--radius-8);
-}
-
-main > .actions,
-main > article:not(.card) > .actions {
-  margin-top: var(--sp-24);
-}
-
-
-/* 9. フッター
-   ========================================================================== */
+/* ---------- Footer ---------- */
 
 .site-footer {
-  padding-block: var(--sp-32);
-  padding-inline: max(
-    var(--gutter),
-    calc((100% - var(--container)) / 2)
-  );
-  border-top: 1px solid var(--border);
-  background: var(--surface-sub);
-  color: var(--text-sub);
-  font-size: var(--fs-14);
-  line-height: var(--lh-body);
+  padding: 24px max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter)));
+  border-top: 3px double var(--ink);
+  font-size: 0.76rem;
+  line-height: 1.9;
+  color: var(--soft);
+  text-align: left;
 }
 
-.site-footer p + p {
-  margin-top: var(--sp-8);
+.site-footer a {
+  color: var(--soft);
 }
 
-.site-footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-8) var(--sp-24);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-footer ul + p,
-.site-footer p + ul {
-  margin-top: var(--sp-16);
-}
-
-.site-footer li a {
-  display: inline-block;
-  padding-block: var(--sp-4);
-}
-
-
-/* 10. 860px以下
-   ========================================================================== */
+/* =========================================================
+   Responsive
+   ========================================================= */
 
 @media (max-width: 860px) {
-  :root {
-    --gutter: var(--sp-24);
-    --answer-col: 18rem;
-    --media-col: 4rem;
-  }
-
-  main {
-    padding-top: var(--sp-32);
-    padding-bottom: var(--sp-48);
-  }
-
   .card {
-    column-gap: var(--sp-24);
-    padding-inline: var(--sp-8);
-    contain-intrinsic-size: auto 6rem;
-  }
-
-  .next-line {
-    column-gap: var(--sp-8);
-  }
-
-  .next-line strong {
-    font-size: var(--fs-18);
-  }
-
-  .work-title {
-    font-size: var(--fs-28);
-  }
-
-  .table-wrap th,
-  .table-wrap td {
-    padding-inline: var(--sp-12);
-  }
-
-  #empty {
-    padding-inline: var(--sp-8);
-  }
-}
-
-
-/* 11. 600px以下
-   作品名 → 答え → 補足情報の順に縦積みする。
-   ========================================================================== */
-
-@media (max-width: 600px) {
-  :root {
-    --gutter: var(--sp-16);
-    --media-col: 4rem;
-  }
-
-  main {
-    padding-top: var(--sp-24);
-    padding-bottom: var(--sp-40);
-  }
-
-  .header-inner {
-    min-height: 3.5rem;
-    padding-block: var(--sp-4);
-  }
-
-  .site-title {
-    font-size: var(--fs-16);
-  }
-
-  .logo-mark {
-    width: 1.75rem;
-    height: 1.75rem;
-    font-size: var(--fs-16);
-  }
-
-  .masthead {
-    margin-bottom: var(--sp-24);
-  }
-
-  .masthead h1 {
-    font-size: var(--fs-24);
-  }
-
-  .search-wrap {
-    margin-top: var(--sp-16);
-  }
-
-  .picks {
-    display: block;
-    margin-bottom: var(--sp-24);
-  }
-
-  .picks ul {
-    margin-top: var(--sp-4);
-  }
-
-  .picks a {
-    padding-block: var(--sp-8);
-  }
-
-  /* card-head の子要素を .card の直下として扱い、答えを作品名の直後に置く */
-  .card {
-    display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: var(--sp-12);
-    row-gap: 0;
-    padding: var(--sp-12) var(--sp-8);
-    contain-intrinsic-size: auto 7.5rem;
   }
 
-  .card-head {
-    display: contents;
-  }
-
-  .card h2 {
-    order: 1;
-    font-size: var(--fs-17);
-  }
-
-  .card-nexts {
-    flex: 0 0 100%;
-    order: 2;
-    margin-top: var(--sp-4);
-  }
-
-  .card .season {
-    order: 3;
-  }
-
-  .card .note {
-    order: 4;
-  }
-
-  .card .actions {
-    order: 5;
-  }
-
-  .card .buy {
-    padding-block: var(--sp-12);
-  }
-
-  .next-line strong {
-    font-size: var(--fs-20);
-  }
-
-  .crumb {
-    margin-bottom: var(--sp-16);
-  }
-
-  .work-title {
-    font-size: var(--fs-24);
-  }
-
-  .lead {
-    margin-top: var(--sp-12);
-    font-size: var(--fs-16);
-  }
-
-  .lead strong {
-    font-size: var(--fs-20);
-  }
-
-  .table-wrap + h2,
-  .detail + h2,
-  .lead + h2,
-  main > h2,
-  main > article:not(.card) > h2 {
-    margin-top: var(--sp-40);
-    font-size: var(--fs-20);
-  }
-
-  .table-wrap th,
-  .table-wrap td {
-    min-width: 5rem;
-    padding: var(--sp-12) var(--sp-8);
-  }
-
-  .detail {
-    margin-top: var(--sp-32);
-  }
-
-  dl.detail,
-  .detail dl,
-  .detail dl > div,
-  dl.detail > div {
-    display: block;
-  }
-
-  .detail dt {
-    padding-right: 0;
-    padding-bottom: 0;
-  }
-
-  .detail dd,
-  .detail dt + dd {
-    padding-top: var(--sp-4);
-    border-top: 0;
-  }
-
-  main .buy:not(.card .buy) {
-    width: 100%;
-  }
-
-  .site-footer {
-    padding-block: var(--sp-24);
-  }
-}
-
-
-/* 12. 環境別対応・印刷
-   ========================================================================== */
-
-@media (forced-colors: active) {
-  .logo-mark {
-    border: 1px solid CanvasText;
-  }
-
-  :focus-visible {
-    outline-color: Highlight;
-  }
-}
-
-@media print {
-  .search-wrap,
-  .picks,
-  .actions,
-  .crumb {
+  .leader {
     display: none;
   }
 
+  .card-nexts {
+    flex-basis: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 16px;
+    --col-gap: 0px;
+  }
+
   main {
-    max-width: none;
-    padding: 0;
+    padding: 20px var(--gutter) 56px;
+  }
+
+  .masthead {
+    padding: 20px 0 16px;
+  }
+
+  .masthead h1 {
+    font-size: clamp(1.8rem, 8vw, 2.3rem);
+  }
+
+  .hero-lead {
+    font-size: 0.88rem;
+  }
+
+  #search {
+    font-size: 16px; /* iOSのズーム防止 */
+  }
+
+  .picks {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
   }
 
   .card {
-    break-inside: avoid;
-    content-visibility: visible;
+    padding: 12px 0 11px;
   }
 
-  .table-wrap {
-    overflow: visible;
+  .card h2 {
+    font-size: 1.02rem;
   }
 
-  .table-wrap tr {
-    break-inside: avoid;
+  .next-line strong {
+    font-size: 1rem;
+  }
+
+  .work-title {
+    font-size: clamp(1.7rem, 7.6vw, 2.2rem);
+  }
+
+  .callout {
+    gap: 16px 20px;
+    padding: 22px 0;
+  }
+
+  .callout .vol b {
+    font-size: 3.6rem;
+  }
+
+  .callout-main {
+    font-size: 1.4rem;
+  }
+
+  table {
+    min-width: 480px;
+  }
+
+  th,
+  td {
+    padding: 10px 10px;
+  }
+
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail dt {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .detail dd {
+    padding-top: 2px;
   }
 }
-/* 互換トークン（コンポーネントのスコープ付きスタイルが参照する旧変数）
-   ========================================================================== */
 
-:root {
-  --paper: var(--color-white);
-  --paper-deep: var(--color-gray-50);
-  --ink: var(--color-gray-900);
-  --soft: var(--color-gray-700);
-  --faint: var(--color-gray-420);
-  --line: var(--color-gray-200);
-  --line-strong: var(--color-gray-420);
-  --shu: var(--color-blue-900);
-  --card: var(--color-white);
-  --accent: var(--color-blue-900);
-  --accent-soft: var(--color-blue-50);
-  --stamp: var(--color-blue-900);
-  --link-muted: var(--color-gray-700);
-  --shadow: none;
-  --shadow-hover: none;
-  --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --sans: var(--font-sans);
-}
+/* ---------- Motion ---------- */
 
-/* 対応表の中の購入リンクはボタン化しない */
-.table-wrap .buy {
-  display: inline;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  font-weight: 400;
-  text-decoration-line: underline;
-}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 
-.table-wrap .buy:hover {
-  background: none;
-}
-
-/* .detail でない素の dl（よくある質問など） */
-main dl:not(.detail) dt {
-  margin-top: var(--sp-16);
-  font-weight: 700;
-}
-
-main dl:not(.detail) dd {
-  margin-top: var(--sp-4);
+  .stamp {
+    transform: none;
+  }
 }
