@@ -22,8 +22,20 @@ export async function getStaticPaths() {
 const { work, popular } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const latest = work.latest;
-const pageTitle = `${work.title}のアニメの続きは漫画何巻から？`;
 const nextList = work.latests.map((s) => (s.next || "").trim()).filter(Boolean);
+const titleVolume = (() => {
+  for (const n of nextList) {
+    const m = n.match(/(\d+)\s*巻/);
+    if (m) return m[1];
+  }
+  return null;
+})();
+const pageTitle =
+  work.completion === "all"
+    ? `${work.title}のアニメは原作の最後までアニメ化済み`
+    : titleVolume
+      ? `${work.title}のアニメの続きは${titleVolume}巻から｜原作何巻まで？`
+      : `${work.title}のアニメの続きは漫画何巻から？`;
 const pageDesc =
   work.description ||
   (nextList.length > 0
