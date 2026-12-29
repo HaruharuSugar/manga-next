@@ -23,18 +23,21 @@ const { work, popular } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const latest = work.latest;
 const nextList = work.latests.map((s) => (s.next || "").trim()).filter(Boolean);
-const titleVolume = (() => {
+const titleNext = (() => {
   for (const n of nextList) {
-    const m = n.match(/(\d+)\s*巻/);
-    if (m) return m[1];
+    const m = n.match(/(\d+)\s*巻(?:\s*第\s*(\d+)\s*話|\s+(\d+)\s*話)?/);
+    if (m) {
+      const ep = m[2] || m[3];
+      return ep ? `${m[1]}巻 第${ep}話` : `${m[1]}巻`;
+    }
   }
   return null;
 })();
 const pageTitle =
   work.completion === "all"
     ? `${work.title}のアニメは原作の最後までアニメ化済み`
-    : titleVolume
-      ? `${work.title}のアニメの続きは${titleVolume}巻から｜原作何巻まで？`
+    : titleNext
+      ? `${work.title}のアニメの続きは${titleNext}から｜原作何巻まで？`
       : `${work.title}のアニメの続きは漫画何巻から？`;
 const pageDesc =
   work.description ||
