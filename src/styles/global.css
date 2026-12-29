@@ -441,6 +441,34 @@ h2 {
   text-decoration-color: var(--ink);
 }
 
+/* ---------- 触れたときの応答（抑制的な動き。目録の体裁は保つ） ---------- */
+
+.card {
+  transition: background-color 0.18s ease;
+}
+
+.card:hover {
+  background-color: color-mix(in srgb, var(--ink) 3.5%, transparent);
+}
+
+.leader {
+  transition: border-bottom-color 0.18s ease;
+}
+
+.card:hover .leader {
+  border-bottom-color: var(--ink);
+}
+
+.buy {
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.card h2 a:focus-visible,
+.buy:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 /* ---------- 完結スタンプ（ページ内CSSが無い箇所用の共通定義） ---------- */
 
 .stamp {
