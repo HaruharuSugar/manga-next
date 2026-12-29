@@ -69,7 +69,7 @@ const showBook = !!s.amazon && (info.kind === 'volume' || !!s.asin);
       {info.kind === 'volume' ? (
         <p class="cc__main">
           <span class="sr-only">{info.volume}巻 </span>
-          {info.rest || 'の冒頭から'}
+          {info.rest && info.rest !== 'から' ? info.rest : 'の冒頭から'}
         </p>
       ) : (
         <p class="cc__main">{info.raw}</p>
