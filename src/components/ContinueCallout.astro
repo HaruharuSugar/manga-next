@@ -69,7 +69,7 @@ const showBook = !!s.amazon && (info.kind === 'volume' || !!s.asin);
       {info.kind === 'volume' ? (
         <p class="cc__main">
           <span class="sr-only">{info.volume}巻 </span>
-          {info.rest && info.rest !== 'から' ? info.rest : 'の冒頭から'}
+          {info.rest || 'の冒頭から'}
         </p>
       ) : (
         <p class="cc__main">{info.raw}</p>
@@ -243,8 +243,8 @@ const showBook = !!s.amazon && (info.kind === 'volume' || !!s.asin);
     .cc__body.has-book { grid-template-columns: var(--cc-mark-w) 1fr; }
     .cc__book {
       grid-column: 1 / -1;
-      margin-top: 1rem;
-      padding-top: 1rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
       border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
     }
     .cc__stamp { width: 3.8rem; height: 3.8rem; font-size: 1rem; }

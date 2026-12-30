@@ -133,6 +133,13 @@ const label = `${title}${volume ? ` ${volume}巻` : ''}`;
   .ab__arrow { transition: transform 0.15s; }
   .ab__btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
+  /* 狭い画面：仮表紙を横並びの細い帯にして、縦の占有を減らす */
+  @media (max-width: 520px) {
+    .ab--sm { max-width: none; display: flex; align-items: center; gap: 0.6rem; }
+    .ab--sm .ab__cover { width: 3.2rem; flex: none; }
+    .ab--sm .ab__cap { flex: 1; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ab__arrow { transition: none; }
   }
