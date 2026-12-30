@@ -24,11 +24,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const latest = work.latest;
 const nextList = work.latests.map((s) => (s.next || "").trim()).filter(Boolean);
 const titleNext = (() => {
+  const UNIT = "話|撃目|訓|夜|幕|首|局|筆目|曲";
   for (const n of nextList) {
-    const m = n.match(/(\d+)\s*巻(?:\s*第\s*(\d+)\s*話|\s+(\d+)\s*話)?/);
+    const m = n.match(
+      new RegExp(
+        `(\\d+)\\s*巻(?:\\s*第\\s*(\\d+)\\s*(${UNIT})|\\s+(\\d+)\\s*(${UNIT})|\\s+File\\.?\\s*(\\d+)|\\s+PAGE\\.?\\s*(\\d+)|\\s+標的\\s*(\\d+))?`
+      )
+    );
     if (m) {
-      const ep = m[2] || m[3];
-      return ep ? `${m[1]}巻 第${ep}話` : `${m[1]}巻`;
+      if (m[6]) return `${m[1]}巻 File.${m[6]}`;
+      if (m[7]) return `${m[1]}巻 PAGE.${m[7]}`;
+      if (m[8]) return `${m[1]}巻 標的${m[8]}`;
+      const ep = m[2] || m[4];
+      const unit = m[3] || m[5] || "話";
+      return ep ? `${m[1]}巻 第${ep}${unit}` : `${m[1]}巻`;
     }
   }
   return null;
